@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Lung Cancer Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>🫁 AI-Driven Early Detection of Lung Cancer</h1>
+    <form method="POST">
+      <textarea name="note" rows="6" placeholder="Enter medical text here..." required>{{ text if text else '' }}</textarea><br>
+      <button type="submit">Predict</button>
+    </form>
+
+    {% if result %}
+      <div class="result">
+        <h2>{{ result }}</h2>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
